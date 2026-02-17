@@ -1,0 +1,10 @@
+⭐ ArrayList = Fast access
+⭐ LinkedList = Fast insert/delete
+⭐ HashSet = Unique + Unordered
+⭐ TreeSet = Unique + Sorted
+⭐ HashMap = Key-Value + Fast lookup
+⭐ TreeMap = Key-Value + Sorted keys
+⭐ Comparable = Natural sorting
+⭐ Comparator = Custom sorting
+⭐ Fail-fast = Exception
+⭐ Fail-safe = No exception

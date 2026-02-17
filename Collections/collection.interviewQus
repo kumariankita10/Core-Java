@@ -1,0 +1,111 @@
+🔥 Basic Concept Questions
+1-What is Collection in Java? Why do we need it?
+2-What is the difference between Array and Collection?
+3-What is Collection Framework?
+4-What are the main interfaces in Collection Framework?
+5-Difference between Collection and Collections?
+
+🔥 List Interface Questions
+
+1-What is List? Why duplicates allowed in List?
+
+2-Difference between ArrayList and LinkedList?
+
+which is faster: ArrayList or LinkedList? Why?
+
+Difference between ArrayList and Vector?
+
+Difference between Vector and Stack?
+
+How ArrayList grows internally?
+
+Why ArrayList is better than Array?
+
+
+🔥 Set Interface Questions
+
+What is Set? Why duplicates not allowed?
+Difference between HashSet and TreeSet?
+Difference between HashSet and LinkedHashSet?
+How HashSet works internally?
+Why HashSet does not maintain insertion order?
+What is TreeSet? When to use it?
+
+
+🔥 Map Interface Questions (Most Important)
+
+What is Map? Why it is not part of Collection?
+
+Difference between HashMap and Hashtable?
+
+Difference between HashMap and TreeMap?
+
+Difference between HashMap and LinkedHashMap?
+
+How HashMap works internally?
+
+What is hashing?
+
+What is collision in HashMap?
+
+How collision is handled in HashMap?
+
+What happens if two keys have same hashcode?
+
+Can we store null key/value in HashMap?
+
+🔥 Sorting Questions (Very Common)
+
+What is Comparable?
+
+What is Comparator?
+
+Difference between Comparable and Comparator?
+
+How do you sort objects in Java?
+
+How to sort in descending order?
+
+🔥 Cursor / Iteration Questions
+
+What is Iterator?
+
+Difference between Iterator and ListIterator?
+
+Difference between Iterator and Enumeration?
+
+How to iterate Map?
+
+What is for-each loop internally using?
+
+🔥 Fail-Fast and Fail-Safe Questions
+
+What is Fail-Fast?
+
+What is Fail-Safe?
+
+Difference between Fail-Fast and Fail-Safe?
+
+Example of Fail-Fast collections?
+
+Example of Fail-Safe collections?
+
+🔥 Advanced Questions (Experienced Level)
+
+What is ConcurrentHashMap?
+
+Difference between HashMap and ConcurrentHashMap?
+
+What is WeakHashMap?
+
+What is IdentityHashMap?
+
+What is CopyOnWriteArrayList?
+
+Why Map keys should be immutable?
+
+What is load factor in HashMap?
+
+What is initial capacity in HashMap?
+
+What is rehashing?

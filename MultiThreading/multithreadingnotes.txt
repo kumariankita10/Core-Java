@@ -1,0 +1,277 @@
+1) What is Multithreading?
+
+Ans--> Multithreading is a feature of Java that allows multiple threads (lightweight processes) to run concurrently within a single process, sharing the same memory.
+
+➡️ Example: A browser downloading a file while playing a video.
+
+
+2) Why do we need Multithreading?
+Ans-->
+-->To improve performance
+
+-->To utilize CPU efficiently
+
+-->To handle multiple tasks simultaneously
+
+-->To improve application responsiveness
+
+➡️ Used in games, servers, banking systems, web applications.
+
+
+3) What is Thread Scheduler?
+
+ANS--> Thread Scheduler is a part of the JVM that decides which thread gets CPU time and for how long.
+
+➡️ Scheduling depends on:
+ Thread priority
+OS scheduling algorithm
+➡️ We cannot control it directly
+
+4) What is Thread Priority?
+
+ANS-->Thread priority indicates the importance of a thread to the scheduler.
+
+Range:
+
+*MIN_PRIORITY = 1
+*NORM_PRIORITY = 5 (default)
+*MAX_PRIORITY = 10
+➡️ Higher priority → more chances of execution (not guaranteed)
+
+5) What is Thread Life Cycle?
+ANS-->A thread goes through these states:
+*New
+*Runnable
+*Running
+*Blocked / Waiting
+*Terminated (Dead)
+
+➡️ JVM controls state transitions.
+
+6) How to create a Thread?
+ANS-->There are two ways:
+1-By extending Thread class
+2-By implementing Runnable interface
+➡️ Runnable is preferred because Java supports single inheritance.
+
+7) Difference between start() and run()
+start()	                          run()
+Creates a new thread           	No new thread created
+Executes concurrently	       Executes like normal method
+Calls run() internally    	   Must be called by start()
+
+➡️ Always use start() to begin a thread.
+
+8) Thread vs Runnable
+Thread	                           Runnable
+Class                           	    Interface
+Cannot extend another class       	Can extend another class
+More tightly coupled	                Better design
+Less flexible	                    More flexible
+
+➡️ Runnable is recommended
+
+9) Runnable vs Callable
+Runnable	                            Callable
+No return value	                    Returns a value
+Cannot throw checked exception	    Can throw checked exception
+Used with Thread	                    Used with ExecutorService
+
+➡️ Callable is used for asynchronous tasks with results.
+
+10) What is Synchronization?
+
+Synchronization is a mechanism to control access to shared resources to avoid data inconsistency.
+
+➡️ Ensures only one thread executes critical section at a time.
+
+11) Synchronized Method vs Synchronized Block
+Synchronized Method	             Synchronized Block
+Locks entire method               Locks specific code
+Less efficient	                  More efficient
+Simple	                          More control
+
+➡️ Prefer synchronized block for better performance.
+
+12) What is Deadlock?
+
+Deadlock occurs when two or more threads wait indefinitely for each other’s resources.
+
+➡️ Result: Program hangs forever.
+
+13) Java Program that causes Deadlock
+class DeadLockDemo {
+    static final Object A = new Object();
+    static final Object B = new Object();
+
+    public static void main(String[] args) {
+
+        Thread t1 = new Thread(() -> {
+            synchronized (A) {
+                System.out.println("Thread 1 locked A");
+                synchronized (B) {
+                    System.out.println("Thread 1 locked B");
+                }
+            }
+        });
+
+        Thread t2 = new Thread(() -> {
+            synchronized (B) {
+                System.out.println("Thread 2 locked B");
+                synchronized (A) {
+                    System.out.println("Thread 2 locked A");
+                }
+            }
+        });
+
+        t1.start();
+        t2.start();
+    }
+}
+
+14) What is Inter-Thread Communication?
+
+It allows threads to communicate with each other using:
+
+wait()
+
+notify()
+
+notifyAll()
+
+➡️ Used when threads depend on each other’s execution.
+
+15) What is Producer–Consumer Problem?
+
+A classic problem where:
+
+Producer produces data
+
+Consumer consumes data
+
+Both share a common buffer
+
+➡️ Implemented using wait() and notify() to avoid race conditions.
+
+16) What is Executor Framework?
+
+Executor Framework (java.util.concurrent) manages thread creation and execution automatically.
+
+➡️ Advantages:
+
+Thread pooling
+
+Better performance
+
+Less manual thread management
+
+Common interfaces:
+
+Executor
+
+ExecutorService
+
+Callable
+
+Future
+
+🔥 Interview Tip
+
+If interviewer asks:
+
+“Which is best for real-time applications?”
+Answer: Executor Framework with Runnable/Callable
+
+If you want, I can also:
+
+🔹 Convert this into one-page notes
+
+🔹 Provide real interview questions + answers
+
+🔹 Give diagram-based explanation for lifecycle & deadlock
+
+Just say 👍
+
+what is synchronizaed and asynchronized
+
+Great question 👍
+This is very common in interviews, so here’s a clear, short, interview-ready explanation of Synchronized vs Asynchronized in Java.
+
+Synchronized
+
+Synchronized means only one thread can access a resource at a time.
+
+🔹 Definition (Interview Answer)
+
+Synchronization is a mechanism that controls concurrent access to shared resources to prevent data inconsistency.
+
+🔹 Why needed?
+
+To avoid race conditions
+
+To maintain data consistency
+
+To make code thread-safe
+
+🔹 Example
+synchronized void withdraw(int amount) {
+    balance = balance - amount;
+}
+
+
+➡️ Only one thread can execute this method at a time.
+
+🔹 Key Points
+
+Uses lock (monitor)
+
+Slower due to locking
+
+Ensures correct output
+
+Used when multiple threads share data
+
+Asynchronized
+
+Asynchronized means multiple threads can access a resource at the same time.
+
+⚠️ Note:
+Java does NOT have a keyword called asynchronized.
+It simply means code that is NOT synchronized.
+
+🔹 Definition (Interview Answer)
+
+Asynchronized execution allows multiple threads to run simultaneously without locking, which may cause data inconsistency.
+
+🔹 Example
+void withdraw(int amount) {
+    balance = balance - amount;
+}
+
+
+➡️ Multiple threads can modify balance at the same time → wrong result
+
+Synchronized vs Asynchronized (Interview Table)
+Synchronized	Asynchronized
+One thread at a time	Multiple threads at same time
+Uses lock	No lock
+Thread-safe	Not thread-safe
+Slower	Faster
+Safe for shared data	Risk of data inconsistency
+Real-Life Example (Easy to Explain)
+
+Synchronized → ATM machine (one person at a time)
+
+Asynchronized → Shopping mall entry (many people at once)
+
+When to use what?
+
+✅ Use Synchronized when:
+
+Shared data is involved
+
+Data consistency is important
+
+✅ Use Asynchronized when:
+
+Tasks are independent
